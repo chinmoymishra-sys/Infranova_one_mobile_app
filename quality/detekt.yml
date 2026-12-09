@@ -1,0 +1,54 @@
+# Overrides on top of Detekt's defaults.
+complexity:
+  LongMethod:
+    ignoreAnnotated: ['Composable', 'Test']
+  LongParameterList:
+    functionThreshold: 8
+    constructorThreshold: 8
+    ignoreDefaultParameters: true
+    ignoreAnnotated: ['Composable']
+  TooManyFunctions:
+    thresholdInInterfaces: 15
+    thresholdInClasses: 15
+  CyclomaticComplexMethod:
+    ignoreAnnotated: ['Composable']
+    ignoreSimpleWhenEntries: true
+
+naming:
+  # File names follow the architecture blueprint (e.g. AuthPlugin.kt, Pagination.kt).
+  MatchingDeclarationName:
+    active: false
+  # The thin app entry points keep main.kt directly under src/.../kotlin.
+  InvalidPackageDeclaration:
+    excludes: ['**/main.kt']
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+  TopLevelPropertyNaming:
+    constantPattern: '[A-Z][_A-Za-z0-9]*'
+
+performance:
+  # Needed to forward format arguments to stringResource.
+  SpreadOperator:
+    active: false
+
+style:
+  MagicNumber:
+    active: false
+  ReturnCount:
+    max: 4
+  # Parameters used only inside js("...") strings look unused to Detekt.
+  UnusedParameter:
+    excludes: ['**/wasmJsMain/**']
+  UnusedPrivateMember:
+    ignoreAnnotated: ['Preview']
+
+exceptions:
+  # Boundaries (storage, network) deliberately catch everything and map it to a typed error.
+  TooGenericExceptionCaught:
+    active: false
+  SwallowedException:
+    active: false
+
+empty-blocks:
+  EmptyFunctionBlock:
+    ignoreOverridden: true

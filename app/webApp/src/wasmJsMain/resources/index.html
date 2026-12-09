@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infranova One</title>
+    <style>
+        html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; }
+    </style>
+    <script>
+        // Lets the in-app language picker override the browser language.
+        const languages = Object.getOwnPropertyDescriptor(Navigator.prototype, "languages");
+        Object.defineProperty(Navigator.prototype, "languages", {
+            configurable: true,
+            get: function () {
+                return window.__customLocale ? [window.__customLocale] : languages.get.apply(this);
+            }
+        });
+    </script>
+    <script src="webApp.js" defer></script>
+</head>
+<body></body>
+</html>

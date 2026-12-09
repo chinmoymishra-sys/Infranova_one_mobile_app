@@ -1,0 +1,26 @@
+# Skeleton: add signing certificates, a provisioning profile and an export step before use.
+name: Release iOS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  archive:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+      - run: chmod +x gradlew
+      - name: Select the production environment
+        run: sed -i '' 's/^app.environment=.*/app.environment=prod/' gradle.properties
+      - name: Unsigned archive
+        run: >
+          xcodebuild -project app/iosApp/iosApp.xcodeproj -scheme iosApp -configuration Release
+          -destination 'generic/platform=iOS' -archivePath build/iosApp.xcarchive CODE_SIGNING_ALLOWED=NO archive

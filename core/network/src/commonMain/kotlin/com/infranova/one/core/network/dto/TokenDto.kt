@@ -1,0 +1,9 @@
+package com.infranova.one.core.network.dto
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class TokenDto(
+    val accessToken: String,
+    val refreshToken: String,
+)

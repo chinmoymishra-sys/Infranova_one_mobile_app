@@ -1,0 +1,83 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		AA0000000000000000000001 = {isa = PBXBuildFile; fileRef = AA0000000000000000000002; };
+		AA0000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSApp.swift; sourceTree = "<group>"; };
+		AA0000000000000000000003 = {isa = PBXBuildFile; fileRef = AA0000000000000000000004; };
+		AA0000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AA0000000000000000000006 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iosApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000007 = {isa = PBXGroup; children = (AA0000000000000000000008, AA0000000000000000000009); sourceTree = "<group>"; };
+		AA0000000000000000000008 = {isa = PBXGroup; children = (AA0000000000000000000002, AA0000000000000000000004, AA0000000000000000000005); path = iosApp; sourceTree = "<group>"; };
+		AA0000000000000000000009 = {isa = PBXGroup; children = (AA0000000000000000000006); name = Products; sourceTree = "<group>"; };
+		AA000000000000000000000A = {isa = PBXShellScriptBuildPhase; alwaysOutOfDate = 1; buildActionMask = 2147483647; files = (); name = "Compile Kotlin Framework"; runOnlyForDeploymentPostprocessing = 0; shellPath = /bin/sh; shellScript = "if [ \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" = \"YES\" ]; then exit 0; fi\ncd \"$SRCROOT/../..\"\n./gradlew :shared:embedAndSignAppleFrameworkForXcode\n"; };
+		AA000000000000000000000B = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (AA0000000000000000000001, AA0000000000000000000003); runOnlyForDeploymentPostprocessing = 0; };
+		AA000000000000000000000C = {isa = PBXNativeTarget; buildConfigurationList = AA000000000000000000000D; buildPhases = (AA000000000000000000000A, AA000000000000000000000B); buildRules = (); dependencies = (); name = iosApp; productName = iosApp; productReference = AA0000000000000000000006; productType = "com.apple.product-type.application"; };
+		AA000000000000000000000E = {isa = PBXProject; attributes = {LastUpgradeCheck = 1600; }; buildConfigurationList = AA000000000000000000000F; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, es, hi, ar, Base); mainGroup = AA0000000000000000000007; productRefGroup = AA0000000000000000000009; projectDirPath = ""; projectRoot = ""; targets = (AA000000000000000000000C); };
+		AA0000000000000000000010 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AA0000000000000000000011 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		AA0000000000000000000012 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				FRAMEWORK_SEARCH_PATHS = ("$(inherited)", "$(SRCROOT)/../../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)");
+				INFOPLIST_FILE = iosApp/Info.plist;
+				MARKETING_VERSION = 1.0.0;
+				OTHER_LDFLAGS = ("$(inherited)", "-framework", "Shared");
+				PRODUCT_BUNDLE_IDENTIFIER = com.infranova.one;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AA0000000000000000000013 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				FRAMEWORK_SEARCH_PATHS = ("$(inherited)", "$(SRCROOT)/../../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)");
+				INFOPLIST_FILE = iosApp/Info.plist;
+				MARKETING_VERSION = 1.0.0;
+				OTHER_LDFLAGS = ("$(inherited)", "-framework", "Shared");
+				PRODUCT_BUNDLE_IDENTIFIER = com.infranova.one;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		AA000000000000000000000F = {isa = XCConfigurationList; buildConfigurations = (AA0000000000000000000010, AA0000000000000000000011); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		AA000000000000000000000D = {isa = XCConfigurationList; buildConfigurations = (AA0000000000000000000012, AA0000000000000000000013); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = AA000000000000000000000E;
+}

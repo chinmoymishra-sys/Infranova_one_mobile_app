@@ -1,0 +1,19 @@
+# Skeleton: configure store credentials before using these lanes.
+platform :android do
+  desc "Upload the release bundle to the internal testing track"
+  lane :internal do
+    sh("cd .. && ./gradlew :app:androidApp:bundleRelease -Papp.environment=prod")
+    upload_to_play_store(
+      track: "internal",
+      aab: "app/androidApp/build/outputs/bundle/release/androidApp-release.aab"
+    )
+  end
+end
+
+platform :ios do
+  desc "Upload a build to TestFlight"
+  lane :beta do
+    build_app(project: "app/iosApp/iosApp.xcodeproj", scheme: "iosApp")
+    upload_to_testflight
+  end
+end
